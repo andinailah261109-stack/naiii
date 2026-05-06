@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm so sorry sayang..</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    overflow: hidden;
+    text-align: center;
+}
+
+/* container */
+.container {
+    background: rgba(255,255,255,0.9);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+h1 {
+    color: #ff4d6d;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #555;
+    font-size: 14px;
+}
+
+/* tombol */
+button {
+    position: absolute;
+    padding: 15px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: #28a745;
+    color: white;
+    left: 30%;
+}
+
+#noBtn {
+    background: #dc3545;
+    color: white;
+    left: 60%;
+}
+
+/* result */
+.result {
+    display: none;
+    margin-top: 20px;
+}
+
+.result img {
+    width: 150px;
+}
+
+/* hearts */
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="title">I’m so sorry sayang.. 🥺💔</h1>
+    <p id="subtitle">maafin aku pls… aku janji ga ulangi lagi 💖</p>
+
+    <button id="yesBtn">iya dimaafkan 💚</button>
+    <button id="noBtn">ndamau 😤</button>
+
+    <div class="result" id="result">
+        <h2>Makasii sayang 😭💖</h2>
+        <p>aku sayang kamu banget 🤍</p>
+        <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+    </div>
+</div>
+
+<!-- musik -->
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b1c6f.mp3?filename=romantic-background-112191.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const result = document.getElementById("result");
+const title = document.getElementById("title");
+const subtitle = document.getElementById("subtitle");
+const music = document.getElementById("music");
+
+let scale = 1;
+
+// tombol ndamau kabur
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * 300 - 150;
+    const y = Math.random() * 200 - 100;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+    // yes makin besar + ikut geser dikit
+    scale += 0.2;
+    yesBtn.style.transform = `scale(${scale})`;
+
+    const yx = Math.random() * 100 - 50;
+    const yy = Math.random() * 50 - 25;
+    yesBtn.style.transform += ` translate(${yx}px, ${yy}px)`;
+});
+
+// klik iya dimaafkan
+yesBtn.addEventListener("click", () => {
+    result.style.display = "block";
+    title.innerText = "YEAY DIBALES 😭💖";
+    subtitle.innerText = "makasih udah maafin aku…";
+
+    music.play();
+    rainLove();
+});
+
+// hujan love
+function rainLove() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = ["💖","💕","💗","💘"][Math.floor(Math.random()*4)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random()*2+3)+"s";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),5000);
+    }, 200);
+}
+</script>
+
+</body>
+</html>
